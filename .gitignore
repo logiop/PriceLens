@@ -1,3 +1,6 @@
+# Segreti locali (usa .env.example come modello)
+.env
+
 # Python
 __pycache__/
 *.py[cod]

@@ -62,6 +62,10 @@ make frontend   # terminale 2
 
 ### Credenziali demo
 
+> ⚠️ **Solo demo, da non usare in produzione.** Gli account qui sotto e la loro password sono
+> pubblici e sono creati automaticamente al primo avvio: in un'installazione reale non
+> distribuirli, cambia le password o elimina questi utenti.
+
 Al primo avvio il database viene popolato con dati demo:
 
 ```
@@ -197,10 +201,18 @@ può passare a **Postgres**:
 
 ```bash
 pip install -r backend/requirements-postgres.txt
+cp .env.example .env                     # poi apri .env e imposta una POSTGRES_PASSWORD tua
 docker compose up -d                     # Postgres 16 su :5432
-export PRICELENS_DATABASE_URL=postgresql+psycopg://pricelens:pricelens@localhost:5432/pricelens
+set -a; source .env; set +a              # carica le variabili del file .env nella shell
+export PRICELENS_DATABASE_URL="postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}"
 make serve
 ```
+
+Il file `.env` non è versionato (è nel `.gitignore`): non committarlo. Se la password contiene
+caratteri speciali (`@`, `:`, `/`, `#`), codificali nell'URL (es. `@` → `%40`). La password viene
+applicata solo alla prima creazione del volume `pgdata`: se hai già un database creato con una
+password precedente, rimuovi il volume (`docker compose down -v`, **cancella i dati**) o cambia la
+password dall'interno di Postgres.
 
 ---
 

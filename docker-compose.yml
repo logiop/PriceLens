@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: pricelens
-      POSTGRES_PASSWORD: pricelens
-      POSTGRES_DB: pricelens
+      POSTGRES_USER: ${POSTGRES_USER:-pricelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copia .env.example in .env e imposta POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-pricelens}
     ports:
       - "5432:5432"
     volumes:
